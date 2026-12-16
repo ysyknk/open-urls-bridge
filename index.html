@@ -12,12 +12,9 @@
   <button id="run">Run Open URLs Shortcut</button>
 
   <script>
-    // Read the data parameter and restore the URL separators.
-    const payload = location.search.startsWith("?data=")
-      ? location.search.slice(6).replace(/%7C/gi, "|")
-      : "";
+    const params = new URLSearchParams(location.search);
+    const payload = params.get("data") || "";
 
-    // Count the URLs.
     const urls = payload.split("|").filter(s => s.trim());
 
     document.getElementById("status").textContent =
@@ -25,7 +22,6 @@
 
     document.getElementById("run").disabled = urls.length === 0;
 
-    // Pass the complete payload to Apple Shortcuts.
     document.getElementById("run").onclick = () => {
       location.href =
         "shortcuts://run-shortcut?name=Open%20URLs&input=text&text="
