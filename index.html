@@ -10,9 +10,12 @@
   <h2>Open URLs</h2>
   <p id="status">Loading...</p>
   <button id="run">Run Open URLs Shortcut</button>
+
   <script>
-    const params = new URLSearchParams(location.search);
-    const payload = params.get("data") || "";
+    const payload = location.search.startsWith("?data=")
+      ? location.search.slice(6)
+      : "";
+
     const count = payload.split("|").filter(s => s.trim()).length;
 
     document.getElementById("status").textContent =
