@@ -12,23 +12,16 @@
   <button id="run">Run Open URLs Shortcut</button>
 
   <script>
-    // Read the complete data payload without parsing it as query parameters.
-    let payload = location.search.startsWith("?data=")
-      ? location.search.slice(6)
+    // Read the original data parameter.
+    const payload = location.search.startsWith("?data=")
+      ? location.search.slice(6).replace(/%7C/gi, "|")
       : "";
 
-    // Restore separators, even if they have been encoded multiple times.
-    for (let i = 0; i < 4; i++) {
-      payload = payload
-        .replace(/%25/gi, "%")
-        .replace(/%7C/gi, "|");
-    }
-
-    // Split into individual URLs.
+    // Count individual URLs.
     const urls = payload.split("|").filter(s => s.trim());
 
     document.getElementById("status").textContent =
-      urls.length + " URL(s) ready.";
+      `${urls.length} URL(s) ready.`;
 
     document.getElementById("run").disabled = urls.length === 0;
 
